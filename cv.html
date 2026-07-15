@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Thomas Hymel</title>
+<meta name="description" content="Full curriculum vitae of Thomas Hymel, machine learning engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="index.html">Thomas Hymel</a>
+  <div class="nav-links">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#about">About</a>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="proj-header">
+  <a class="back-link" href="index.html">← Back home</a>
+  <h1>Curriculum Vitae</h1>
+  <p class="proj-sub">The full, unabridged version. Machine learning engineer — computer vision
+  end to end. Sunnyvale, CA · thomas.hymel@gmail.com</p>
+</header>
+
+<article class="prose">
+
+<h2>Experience</h2>
+
+<h3 style="margin-top:22px; font-size:1.15rem;">Machine Learning Engineer — Pyxd, Inc., Santa Clara, CA <span style="color:var(--text-dim); font-weight:500;">(10/2023–present)</span></h3>
+<p><em>Sole ML engineer at a 9-person startup (AI product photography for furniture retail).
+Owned the production ML system end to end for ~3 years: research, training, deployment, and
+operations, while monthly capture volume grew ~4x to ~6,000/month across ~70 business
+customers.</em></p>
+
+<p><strong>Model training &amp; architecture</strong></p>
+<ul>
+  <li>Owned the full ML lifecycle for 10+ production computer-vision models (segmentation,
+  matting, shadow synthesis, 3D box estimation, detection, super-resolution, depth, VLMs)
+  processing every customer image; shipped 100+ tagged production releases.</li>
+  <li>Improved production segmentation weighted-average IoU from 0.842 to 0.917 — and from 0.411
+  to 0.990 on the hardest internal eval set — across five fine-tune cycles of a salient-object
+  model, building the full data flywheel: worst-IoU mining, GUI-based ground-truth curation
+  (50K+ hand-curated pairs), a 7-metric eval harness, and per-cycle staged rollouts.</li>
+  <li>Modernized a SOTA segmentation architecture by swapping its SwinB backbone for DINOv3
+  ConvNeXt, proven with a controlled 1:1 ablation (weighted IoU 0.9124 → 0.9151, markedly better
+  on hard sets) while diagnosing a DINOv3 fp16/AMP NaN divergence; adopted as the production
+  architecture. Separately halved salient inference cost (~1.5s → ~0.5s) by removing redundant
+  test-time augmentation.</li>
+  <li>Designed and trained a custom image-matting model from scratch (DINOv3 ViT encoder with
+  trimap-channel patch-embedding surgery and a latency-tuned decoder), unifying ~16 public
+  matting datasets behind a manifest/adapter system with curriculum training and on-the-fly
+  synthetic compositing; cut SAD 30% vs. ViTMatte (weighted 0.1129 vs. 0.1613) on fully held-out
+  eval sets while running 25% faster; in staging, replacing ViTMatte in production (7/2026).</li>
+  <li>Built a 3D oriented-bounding-box keypoint model end-to-end in ~3 weeks — heatmap+offset
+  ordered-corner prediction with a custom self-attention block for inter-corner consistency and
+  geometric losses on a DINOv3 backbone — deployed for automatic product dimension lines at
+  ~200 ms/image.</li>
+  <li>Trained a soft-shadow-synthesis U-Net on ~59K Blender-rendered synthetic images (~1,600 3D
+  assets); shipped the mask-input-only variant after ablations, trading a small accuracy edge for
+  inference-time simplicity — replacing a published research model whose non-commercial license
+  blocked the business. 20+ logged ablation runs and a train/inference distribution-mismatch fix
+  diagnosed via histogram analysis.</li>
+  <li>Trained and deployed a two-stage YOLO color-chart detection pipeline (1920px locator +
+  detector) powering automatic white-balance correction in production, with per-customer
+  reference calibration.</li>
+  <li>Designed, trained, and packaged an on-device rectangle-prediction model for in-browser use
+  in ~4 days: 18.5 MB weights, &lt;10 ms CPU inference at 256×256, ONNX export, dataset derived
+  from production interaction data.</li>
+</ul>
+
+<p><strong>Data engine</strong></p>
+<ul>
+  <li>Built the data engine behind every model: custom PyQt6 labeling GUIs (SAM3- and
+  ViTMatte-assisted segmentation labeler with refine modes; binary curation tooling;
+  model-assisted 3D-corner labeler), worst-sample mining, and dataset pipelines growing
+  production training sets from 24K to 52K samples.</li>
+  <li>Designed a VLM-assisted labeling pipeline for 3D box annotation (Gemini pre-draws candidate
+  boxes; custom GUI corrects them at ~2.1 images/min).</li>
+</ul>
+
+<p><strong>Generative &amp; vision-language models</strong></p>
+<ul>
+  <li>Productionized generative models end to end: an SDXL-based staging feature with a
+  multi-stage hallucination-detection/correction pipeline guaranteeing product fidelity; launch
+  parameters set by a company-wide blind A/B test (2x throughput at statistically
+  indistinguishable quality); Gemini image-model integration with API-key rotation, usage
+  gating, and per-image cost engineering.</li>
+  <li>Shipped three VLM generations (PaliGemma2 → Gemma3 → Gemma4) with JSON-schema-constrained
+  outputs and a backfill optimization cutting per-capture processing ~60s → ~7s.</li>
+  <li>Built an LLM document-parsing pipeline converting heterogeneous, often handwritten purchase
+  orders into factory-ready structured data (live in production): VLM extraction over a
+  ~30,000-example dataset spanning 147 form sources, embedding-based few-shot retrieval,
+  JSON-schema outputs, severity-typed validation, and a human-in-the-loop review app.</li>
+</ul>
+
+<p><strong>Production systems &amp; latency</strong></p>
+<ul>
+  <li>Architected and operated the production ML inference backend (Python/PyTorch, Docker, AWS +
+  a self-managed 10-machine on-prem GPU fleet — RTX 4090/5090, A6000): queue-driven multi-action
+  service with WebSocket streaming, graceful shutdown, and VRAM management enabling 4K images on
+  24 GB GPUs. Every model trained and served on consumer/workstation GPUs.</li>
+  <li>Isolated a CPU-RAM leak in shuttled diffusers pipelines via a controlled experiment matrix;
+  shipped a fix holding RAM at ~25 GB steady vs. climbing past 115 GB.</li>
+  <li>Re-architected the pipeline for perceived latency — usable masks delivered ~14s into a ~92s
+  job — via a streaming stage-publish architecture proposed in a 3-option strategy memo to
+  leadership; additional profiling-driven wins across the pipeline (3.15s → 1.49s enhance action;
+  instant preview at ~5s vs. 102s).</li>
+</ul>
+
+<p><strong>Operations &amp; leadership</strong></p>
+<ul>
+  <li>Ran release engineering and incident response solo: 100+ tagged Docker releases with full
+  release notes.</li>
+  <li>Mentored an intern to three shipped production contributions; authored strategy memos that
+  set the team's latency and architecture direction.</li>
+</ul>
+
+<h3 style="margin-top:26px; font-size:1.15rem;">Machine Learning Engineer — Outward Inc., San Jose, CA <span style="color:var(--text-dim); font-weight:500;">(11/2022–2/2023)</span></h3>
+<ul>
+  <li>Improved the high-quality segmentation models powering the Aperture product platform;
+  trained state-of-the-art segmentation architectures (ISNet, MatteFormer).</li>
+</ul>
+
+<h3 style="margin-top:26px; font-size:1.15rem;">Machine Learning Engineer — Epic for Kids, Redwood City, CA <span style="color:var(--text-dim); font-weight:500;">(4/2022–10/2022)</span></h3>
+<ul>
+  <li>Implemented new recommendation rows via content-type-specific retrieval with no latency
+  increase; enabled emoji search, affecting more than 2% of all searches on Epic.</li>
+</ul>
+
+<h3 style="margin-top:26px; font-size:1.15rem;">AI Instructor — InspiritAI (remote) <span style="color:var(--text-dim); font-weight:500;">(5/2021–11/2021)</span></h3>
+<ul>
+  <li>Taught core ML concepts and introductory Python to high school students; mentored one
+  student through an independent AI research project for a year.</li>
+</ul>
+
+<h3 style="margin-top:26px; font-size:1.15rem;">Graduate Researcher — Yi Cui Lab, Stanford University <span style="color:var(--text-dim); font-weight:500;">(3/2013–6/2018)</span></h3>
+<ul>
+  <li>Co-authored a paper elucidating the chemical mechanisms of metal-assisted chemical etching
+  of silicon (ACS Applied Materials &amp; Interfaces, 2016).</li>
+  <li>Fabricated CMOS devices on silicon wafers thinned to 5–30 µm (InfoMat, 2020), solving
+  unique thin-flexible-silicon handling challenges.</li>
+</ul>
+
+<h2>Skills</h2>
+<ul>
+  <li><strong>Core ML:</strong> Python, PyTorch (AMP/bf16, custom losses, from-scratch + fine-tune
+  training), computer vision (segmentation, matting, keypoint/detection, super-resolution, depth),
+  DINOv3/ViT/Swin backbones and backbone surgery, SAM/SAM2/SAM3, diffusion models in production
+  (SDXL, ControlNet, LoRA).</li>
+  <li><strong>GenAI/LLM:</strong> Gemini API, VLMs (PaliGemma2/Gemma3/Gemma4), prompt +
+  JSON-schema engineering, embeddings/few-shot retrieval, API cost engineering.</li>
+  <li><strong>Systems:</strong> Docker, AWS, GPU/VRAM/RAM profiling and leak forensics,
+  multiprocessing/threading/streaming architectures, WebSockets, ONNX/on-device inference,
+  GitLab CI.</li>
+  <li><strong>Data:</strong> dataset curation at scale, labeling-tool development (PyQt6),
+  synthetic data generation, eval-harness design, SQL/PostgreSQL.</li>
+</ul>
+
+<h2>Projects</h2>
+<ul>
+  <li><a href="projects/cargia.html">Cargia</a> — ARC-AGI-2 reasoning-data toolkit + Gemma3 LoRA
+  fine-tuning pipeline (open source).</li>
+  <li><a href="projects/drum-tabber.html">Drum-Tabber</a> — automatic drum transcription on a
+  self-created dataset.</li>
+  <li><a href="projects/castle-appraiser.html">Castle Appraiser</a> — 261-class board-game
+  scoring by object detection (0.997 mAP50).</li>
+  <li>Mobile game (in development, 2026) — arcade-style intense counting game, built solo in
+  Unity for Android/iOS.</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+  <li><strong>Ph.D., Materials Science &amp; Engineering, Stanford University</strong> (6/2018) —
+  Advisor: Prof. Yi Cui. Thesis: "Etching Techniques to Enable Device Fabrication of
+  Single-Crystal Thin Silicon."</li>
+  <li><strong>B.S., Engineering Physics, University of Illinois at Urbana-Champaign</strong>
+  (5/2012) — minor in Mathematics.</li>
+</ul>
+
+<h2>Publications</h2>
+<ul>
+  <li>R. A. Lai*, <strong>T. M. Hymel</strong>*, V. K. Narasimhan, Y. Cui. "Schottky Barrier
+  Catalysis Mechanism in Metal-Assisted Chemical Etching." <em>ACS Appl. Mater. Interfaces</em> 8,
+  8875–8879 (2016). (*co-first-author)</li>
+  <li>R. A. Lai, <strong>T. M. Hymel</strong>, B. Liu, Y. Cui. "Double-sided Transistor Device
+  Processability of Carrierless Ultrathin Silicon Wafers." <em>InfoMat</em> 2, 735–742 (2020).</li>
+</ul>
+
+</article>
+
+<footer class="footer">
+  <p>© 2026 Thomas Hymel · <a href="https://github.com/mayhemsloth" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="mailto:thomas.hymel@gmail.com">Email</a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drum-Tabber — Thomas Hymel</title>
+<meta name="description" content="Drum-Tabber: automatic drum transcription with a self-created drum tablature dataset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="../index.html">Thomas Hymel</a>
+  <div class="nav-links">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../cv.html">CV</a>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="proj-header">
+  <a class="back-link" href="../index.html#projects">← All projects</a>
+  <h1>Drum-Tabber</h1>
+  <p class="proj-sub">Automatic drum transcription with a self-created drum tablature dataset —
+  where my music obsession and my ML obsession first collided.</p>
+</header>
+
+<div class="tldr">
+  <div class="tldr-box">
+    <div class="tldr-item"><span class="tldr-label">What</span>Song in → text-based drum tab out, via a model trained on my own dataset</div>
+    <div class="tldr-item"><span class="tldr-label">Stack</span>TensorFlow, CNNs + time-series transformers, Spleeter, audiomentations</div>
+    <div class="tldr-item"><span class="tldr-label">Status</span>Personal project, developed 2020–2021</div>
+    <div class="tldr-item"><span class="tldr-label">Links</span><a href="https://github.com/mayhemsloth/Drum-Tabber" target="_blank" rel="noopener">GitHub repo</a></div>
+  </div>
+</div>
+
+<article class="prose">
+
+<figure>
+  <img src="../assets/drum_tabber_overview.jpg" alt="Drum-Tabber project overview" loading="lazy">
+  <figcaption>Drum-Tabber in one picture: audio in, drum tab out.</figcaption>
+</figure>
+
+<h2>Inspiration</h2>
+<p>I. love. music. (Specifically the post-hardcore genre, but that's for another page.) I also
+love drumming. I particularly enjoy understanding how drum parts and rhythms are used in music
+that I listen to. To better understand these drum sections, and to help me play along to my
+favorite songs, I created drum tablatures of songs — text-based descriptions of a song's drum
+track. Because I learned drums reading drum tabs freely available on the internet, I wanted to
+give back to the community, so I uploaded my tabs as well.</p>
+<p>The problem is that creating drum tabs is labor- and time-intensive. I've created over two
+dozen tabs from scratch, and at my skill level it takes anywhere from 3 to 8 hours to tab a single
+song, depending on the complexity of the drums. I wondered if machine learning could solve this
+problem. The goal of Drum-Tabber is simple to state — realizing it has proven much more
+difficult:</p>
+<p><strong>Provide any song to the trained model as input, and produce a text-based drum tab as
+output.</strong></p>
+
+<h2>Background</h2>
+<p>This project falls under music information retrieval, so I started with the literature on
+automatic drum transcription (ADT) — and found that no previous work attempted to deal with tabs,
+or even drum charts. Most ADT datasets deal with MIDI onset times. Furthermore, drum transcription
+in the presence of music (my goal) was considered incredibly difficult: the complexity of
+background music, the variety of percussive instruments and playing styles, and the lack of
+well-labeled datasets. None of those reasons stopped me from tackling this as my first data
+science / machine learning project.</p>
+<p>My approach was to construct my own dataset of drum tabs aligned with their songs, creating the
+song–drum-event–onset-label pairings necessary for supervised learning. The problem is inherently
+multi-label classification, because a slice of music can contain any combination of simultaneous
+drum-instrument onsets.</p>
+
+<div class="fig-row">
+  <figure>
+    <img src="../assets/drum_tab_hf_example.jpg" alt="Human-friendly drum tab example" loading="lazy">
+    <figcaption>Human-friendly tab format: the opening of "Can't Be Saved" by Senses Fail, tabbed by me.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/drum_tab_mf_example.jpg" alt="Machine-friendly drum tab example" loading="lazy">
+    <figcaption>The same song in the machine-friendly format: one long line, every instrument at even 16th-note steps.</figcaption>
+  </figure>
+</div>
+
+<h2>Dataset preparation</h2>
+<ul>
+  <li>Custom text-processing code to convert human-friendly tabs (multiple lines, only the rows
+  each section needs) into machine-friendly tabs (one continuous line containing the entire song,
+  every instrument represented at even 16th-note steps).</li>
+  <li>Alignment of the machine-friendly tab to the song file, producing a music-aligned tab (a
+  pandas DataFrame) from a small amount of alignment information.</li>
+  <li>Music-aligned tabs can be "sliced" and randomly sampled to check alignment by ear, ensuring
+  it's precise enough to enter the dataset as ground truth.</li>
+  <li>Correct processing and alignment of tempo changes and quarter/eighth/sixteenth-note
+  triplets.</li>
+  <li>A self-created dataset of 32 songs — about 2 hours of unique audio (as of Dec. 2021) —
+  containing thousands of events per collapsed class.</li>
+  <li>Configurable cleaning and class-collapsing (bass, snare, cymbals, toms, hi-hat) for
+  simpler or more complex label sets.</li>
+  <li>Used Deezer's Spleeter demixing model to extract the drums-only stem of each song —
+  effectively a second, equivalent set of drum events per song, so a model can learn what is and
+  isn't a drum event both with and without music in the background.</li>
+</ul>
+
+<h2>Model training</h2>
+<ul>
+  <li>Training-time data augmentation via the audiomentations library.</li>
+  <li>Multiple architectures explored: CNNs treating spectrogram slices as "images" (like prior
+  state-of-the-art ADT models), and a time-series transformer treating spectrograms as
+  multivariate time series — an approach not represented in the ADT literature, as far as I
+  know.</li>
+</ul>
+
+<figure>
+  <img src="../assets/drum_tab_example.jpg" alt="Drum tab example" loading="lazy">
+  <figcaption>The target output: a real drum tab, readable by any drummer.</figcaption>
+</figure>
+
+</article>
+
+<footer class="footer">
+  <p>© 2026 Thomas Hymel · <a href="https://github.com/mayhemsloth" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="mailto:thomas.hymel@gmail.com">Email</a></p>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

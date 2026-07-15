@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Hymel — Machine Learning Engineer</title>
+<meta name="description" content="Thomas Hymel is a machine learning engineer in Sunnyvale, CA building computer vision systems end to end — datasets, training, deployment, and the data engines that connect them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="#top">Thomas Hymel</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#ideas">Ideas</a>
+    <a href="#about">About</a>
+    <a href="cv.html">CV</a>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="avatar" src="assets/thomas_headshot.jpg" alt="Thomas Hymel">
+  <p class="hero-kicker">Sunnyvale, CA</p>
+  <h1>Machine learning engineer.<br><span class="grad">I build vision systems end&nbsp;to&nbsp;end.</span></h1>
+  <p class="hero-sub">Datasets, labeling tools, model architecture, training, deployment, and the
+  feedback loops that tie them together — I've owned every stage in production. Stanford
+  Materials Science PhD turned ML engineer, now aimed at the next frontier: models that
+  understand the physical world.</p>
+  <div class="hero-links">
+    <a class="btn primary" href="mailto:thomas.hymel@gmail.com">Get in touch</a>
+    <div class="icon-links">
+      <a class="icon-btn" href="https://github.com/mayhemsloth" target="_blank" rel="noopener" aria-label="GitHub">
+        <img class="icon-invert" src="assets/github_icon_small.png" alt=""><span class="icon-label">GitHub</span>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="assets/linkedin_in_logo.png" alt=""><span class="icon-label">LinkedIn</span>
+      </a>
+      <a class="icon-btn" href="https://scholar.google.com/citations?user=DYle6nAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
+        <img src="assets/google_scholar_logo.png" alt=""><span class="icon-label">Scholar</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="work" class="section reveal">
+  <h2>What I've been building</h2>
+  <p class="section-lead">For the last ~3 years I've been the sole ML engineer at a startup doing
+  AI product photography — which means everything with "model" in it was mine: research,
+  data, training, serving, and keeping it all alive in production.</p>
+  <div class="stat-row">
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">production CV models owned end to end</span></div>
+    <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">ground-truth labels personally curated</span></div>
+    <div class="stat"><span class="stat-num">4×</span><span class="stat-label">platform volume growth while shipping</span></div>
+    <div class="stat"><span class="stat-num">100+</span><span class="stat-label">tagged production releases</span></div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Segmentation that got better every quarter</h3>
+      <p>Five fine-tune cycles on a salient-object model — IoU 0.842 → 0.917 — powered by a
+      data flywheel I built: model-assisted labeling GUIs, worst-case mining, and a
+      multi-metric eval harness. Modernized the architecture with a DINOv3 backbone swap
+      proven by a controlled 1:1 ablation.</p>
+    </div>
+    <div class="card">
+      <h3>Custom models from scratch, when it counted</h3>
+      <p>A matting model (DINOv3 encoder with trimap patch-embed surgery) that beat ViTMatte
+      by 30% SAD at lower latency. A shadow-synthesis U-Net trained on 59K Blender-rendered
+      synthetic images. A 3D bounding-box keypoint model built end to end in three weeks.</p>
+    </div>
+    <div class="card">
+      <h3>VLMs doing real work</h3>
+      <p>A VLM-assisted auto-labeling pipeline (Gemini pre-draws 3D boxes; my GUI makes
+      corrections fast), three generations of production VLM inference with JSON-schema
+      outputs, and a hallucination-detection pipeline that lets generative AI ship with a
+      fidelity guarantee.</p>
+    </div>
+    <div class="card">
+      <h3>All of it on consumer GPUs</h3>
+      <p>Every model trained and served on a self-managed fleet of RTX 4090-class machines —
+      no data-center accelerators. Constraints breed good engineering: VRAM profiling, memory
+      forensics, streaming architectures that cut perceived latency 6×.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section reveal">
+  <h2>Projects</h2>
+  <p class="section-lead">Things I've built because I wanted them to exist. Click any card for
+  the full story.</p>
+
+  <a class="feature-card" href="projects/cargia.html" style="display:block; text-decoration:none; color:inherit;">
+    <div class="feature-tag">Featured · open source</div>
+    <h3>Cargia — teaching a VLM to reason about ARC-AGI</h3>
+    <p>A data-collection GUI that captures my own step-by-step reasoning (typed and
+    voice-transcribed) as I solve ARC-AGI puzzles, producing multi-turn training traces that
+    interleave images with reasoning — plus a Gemma3 LoRA fine-tuning pipeline to learn from
+    them. Ran all the way to cloud training before long-context VRAM limits ended the experiment;
+    the honest conclusion (RL is the missing piece, not more SFT) was worth the trip. Code and
+    dataset are public.</p>
+    <span class="card-link">Read the full story →</span>
+  </a>
+
+  <div class="card-grid">
+    <a class="card" href="projects/drum-tabber.html">
+      <img class="card-thumb" src="assets/drum_tabber_overview.jpg" alt="Drum-Tabber overview" loading="lazy">
+      <div class="card-tag">Audio ML · TensorFlow</div>
+      <h3>Drum-Tabber</h3>
+      <p>Automatic drum transcription trained on a dataset I built from my own drum tabs —
+      where my music obsession and my ML obsession first collided.</p>
+      <span class="card-link">Full story →</span>
+    </a>
+    <a class="card" href="projects/castle-appraiser.html">
+      <img class="card-thumb" src="assets/castle_appraiser_bboxes_1.jpg" alt="Castle Appraiser detections" loading="lazy">
+      <div class="card-tag">Computer vision · Android</div>
+      <h3>Castle Appraiser</h3>
+      <p>Scores the board game <em>Between Two Castles of Mad King Ludwig</em> from a single
+      photo: 261-class YOLOv4 detection at 99.7% mAP50. Built with my brothers.</p>
+      <span class="card-link">Full story →</span>
+    </a>
+    <a class="card" href="projects/mvecv.html">
+      <img class="card-thumb" src="assets/fig1.png" alt="MVECV summary figure" loading="lazy">
+      <div class="card-tag">Data analysis</div>
+      <h3>MVECV</h3>
+      <p>How close was that election, <em>really</em>? A metric I invented — and a branch-and-bound
+      algorithm I accidentally reinvented — for US presidential elections.</p>
+      <span class="card-link">Full story →</span>
+    </a>
+    <div class="card">
+      <div class="card-tag">In development · Unity</div>
+      <h3>Untitled mobile game</h3>
+      <p>An arcade-style intense counting game for Android/iOS — designed, coded, and iterated
+      solo with modern AI-assisted workflows. Part game, part experiment in how fast one
+      person can ship a polished product in 2026. Screenshots when it's ready to show.</p>
+    </div>
+    <a class="card" href="projects/battery-ml.html">
+      <img class="card-thumb" src="assets/li_battery.png" alt="Battery ML" loading="lazy">
+      <div class="card-tag">ML × Materials Science</div>
+      <h3>Battery ML</h3>
+      <p>ML on battery data toward faster charging, with Prof. Yuzhang Li's group at UCLA —
+      the collaboration where my two careers overlap.</p>
+      <span class="card-link">Full story →</span>
+    </a>
+    <a class="card" href="projects/data-aug.html">
+      <img class="card-thumb" src="assets/data_aug_presentation_overview.jpg" alt="Data augmentation presentation" loading="lazy">
+      <div class="card-tag">Teaching · ML theory</div>
+      <h3>Data Augmentation ≠ "More Data"</h3>
+      <p>A presentation arguing that augmentations teach models real-world invariances — an idea
+      borrowed from Noether's theorem that quietly runs all my training pipelines.</p>
+      <span class="card-link">Full story →</span>
+    </a>
+  </div>
+</section>
+
+<section id="ideas" class="section reveal">
+  <h2>Ideas I'm chewing on</h2>
+  <p class="section-lead">Projects that don't exist yet, but keep knocking.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>A foundation model for music taste</h3>
+      <p>DINOv3 gives images a universal feature space — where's the equivalent for music?
+      I want a large-scale music embedding model good enough to answer a personal question
+      quantitatively: <em>why</em> do I love the songs I love, based only on the audio itself?</p>
+    </div>
+    <div class="card">
+      <h3>Self-play as a game-design tool</h3>
+      <p>Train agents to draft and play a deck-building game (think Magic, Lorcana) through
+      iterative self-play — then use them as a design instrument: tweak a rule, add a card,
+      and watch the agents immediately find the new best strategy. Balance testing at the
+      speed of gradient descent.</p>
+    </div>
+    <div class="card">
+      <h3>Bridging vision features to world models</h3>
+      <p>LLMs conquered knowledge work; the physical world is next. I think the bridge from
+      today's vision backbones to genuine world understanding — the kind robotics needs — is
+      buildable now, and it's the problem I most want to work on.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section reveal">
+  <h2>The full person</h2>
+  <div class="about-grid">
+    <div>
+      <h3>The path here</h3>
+      <p>Engineering physics at UIUC, then a PhD in materials science at Stanford (Yi Cui lab),
+      where I etched silicon thin enough to bend and learned what it means to debug reality.
+      In 2021 I taught myself modern ML, career-changed the hard way — teaching, small
+      companies, layoffs, and all — and became the kind of engineer who's happiest owning a
+      problem from raw data to running system.</p>
+      <h3>Off the clock</h3>
+      <p>Creating, music (post-hardcore, drums, piano), gaming (board, video, general
+      competition) — and any mixture of the above: an original 8-minute piano piece recorded in
+      one take, 100+ custom Agricola cards, and an invented pool sport with exactly one rule
+      you need to remember.</p>
+      <p><a class="card-link" href="personal.html">The full non-work story (with pictures) →</a></p>
+    </div>
+    <div class="about-side">
+      <h3>Currently</h3>
+      <ul>
+        <li>📍 Sunnyvale, California</li>
+        <li>🔭 Aimed at embodied AI — vision for machines that act in the world</li>
+        <li>🎮 Shipping a mobile game, one evening at a time</li>
+        <li>📄 <a href="cv.html">Full CV</a></li>
+        <li>📬 <a href="mailto:thomas.hymel@gmail.com">thomas.hymel@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Thomas Hymel · <a href="https://github.com/mayhemsloth" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="mailto:thomas.hymel@gmail.com">Email</a></p>
+  <p class="footer-note">Hand-built with plain HTML/CSS/JS. No frameworks were harmed.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

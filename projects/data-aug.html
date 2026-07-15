@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Augmentation ≠ More Data — Thomas Hymel</title>
+<meta name="description" content="A presentation arguing that data augmentation teaches models real-world invariances — with a nod to Noether's theorem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="../index.html">Thomas Hymel</a>
+  <div class="nav-links">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../cv.html">CV</a>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="proj-header">
+  <a class="back-link" href="../index.html#projects">← All projects</a>
+  <h1>Data Augmentation ≠ "More Data"</h1>
+  <p class="proj-sub">A teaching presentation arguing that the standard story about data
+  augmentation is fundamentally the wrong way to think about it.</p>
+</header>
+
+<div class="tldr">
+  <div class="tldr-box">
+    <div class="tldr-item"><span class="tldr-label">What</span>A "spotlight presentation" created while teaching for InspiritAI</div>
+    <div class="tldr-item"><span class="tldr-label">Claim</span>Augmentations teach models real-world invariances — they don't "enlarge datasets"</div>
+    <div class="tldr-item"><span class="tldr-label">Secret inspiration</span>Noether's theorem</div>
+  </div>
+</div>
+
+<article class="prose">
+
+<figure>
+  <img src="../assets/data_aug_presentation_overview.jpg" alt="Data augmentation presentation overview" loading="lazy">
+  <figcaption>The presentation's core idea in one slide.</figcaption>
+</figure>
+
+<h2>The argument</h2>
+<p>Data augmentation is the implementation of computational transformations of a dataset in your
+training pipeline, normally described as "producing more examples" and "enlarging your dataset."
+I claim this view is fundamentally incorrect. Label-preserving data augmentations are
+<strong>teaching your model about real-world invariances</strong>. When training a model to
+recognize birds, you can rotate images 90 degrees and keep the label — confidently — because birds
+are rotationally invariant in real life: rotating a bird in 3D space does not change the fact that
+it is a bird. Every augmentation you choose teaches your model an invariance of the data; choosing
+augmentations <em>is</em> choosing which invariances to teach.</p>
+
+<h2>The physics underneath</h2>
+<p>Though never explicitly mentioned in the presentation, this view was inspired by one of my
+favorite physics theorems — Noether's theorem, which (simplified quite a bit) states that if a
+system contains a symmetry property, some corresponding property is conserved (and vice-versa).
+Data augmentations are transformations of the data; if the label is conserved under a
+transformation, that points to a symmetry of the system itself, which usually manifests as a
+real-world invariance. Technically augmentations do "create new examples" — but it's more accurate
+to say they teach the model the symmetries of your world.</p>
+
+<p><em>Three years later, this idea quietly ran my professional life: invariance-aware
+augmentation design showed up in my production segmentation training, my matting model's synthetic
+compositing, and Cargia's color/character augmentation system. Good frames compound.</em></p>
+
+</article>
+
+<footer class="footer">
+  <p>© 2026 Thomas Hymel · <a href="https://github.com/mayhemsloth" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="mailto:thomas.hymel@gmail.com">Email</a></p>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

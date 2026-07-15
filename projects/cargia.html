@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargia — Thomas Hymel</title>
+<meta name="description" content="Cargia: an end-to-end system for eliciting and training VLM visual reasoning on ARC-AGI-2 puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="../index.html">Thomas Hymel</a>
+  <div class="nav-links">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../cv.html">CV</a>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="sun">☀️</span><span class="moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="proj-header">
+  <a class="back-link" href="../index.html#projects">← All projects</a>
+  <h1>Cargia</h1>
+  <p class="proj-sub">Teaching a vision-language model to reason about ARC-AGI puzzles the way I
+  taught myself: one training pair at a time, out loud.</p>
+</header>
+
+<div class="tldr">
+  <div class="tldr-box">
+    <div class="tldr-item"><span class="tldr-label">What</span>Reasoning-data collection GUI + VLM fine-tuning pipeline for ARC-AGI-2</div>
+    <div class="tldr-item"><span class="tldr-label">Stack</span>Python, PyQt6, Faster-Whisper, SQLite, Gemma3 + LoRA, RunPod</div>
+    <div class="tldr-item"><span class="tldr-label">Status</span>Stopped &amp; open-sourced — data and code public</div>
+    <div class="tldr-item"><span class="tldr-label">Links</span><a href="https://github.com/mayhemsloth/cargia" target="_blank" rel="noopener">GitHub repo</a></div>
+  </div>
+</div>
+
+<article class="prose">
+
+<h2>Why ARC-AGI</h2>
+<p>I'm a fan of puzzles, games, and rulesets. I'm interested in the path by which one arrives at
+certain conclusions — and I think I'm good at identifying and explaining paths, and how one might
+arrive there (i.e., teaching). <a href="https://github.com/arcprize/ARC-AGI-2" target="_blank" rel="noopener">ARC-AGI-2</a>
+is a uniquely difficult and interesting benchmark.</p>
+<p>I largely view machine learning as analogous to <em>human</em> learning — I believe machine
+learning should take much more inspiration from how we've come to learn how to teach children or
+adults. It was always strange to me reading about how major ARC-AGI efforts involved simply
+throwing the text representation of the input and output grids into an LLM, when the core
+operations of the puzzle-solving effort are entirely rooted in the visual nature of the grid and
+the intuitive "world" in which those puzzles exist. Simply put: humans would never be able to
+solve a strictly-text-based version of ARC-AGI, so why should we expect LLMs to?</p>
+
+<h2>My approach</h2>
+<p>My approach was to gather a dataset of <em>me</em> solving the puzzles, using explanations that
+I might use to teach a human child how to solve these types of puzzles. The explanation would not
+simply state the answer or the algorithm — that doesn't help a child as much as showing them the
+steps, the path along the way to the answer, and the important features that inform <em>how to
+arrive at</em> the answer.</p>
+<p>When Gemma3 was released, I had the idea to structure my puzzle explanations as a
+<strong>multi-turn conversation</strong>. Instead of giving all the training pairs of a single
+puzzle at once and expecting the model to figure it all out, I would treat it like how I solve the
+puzzles: look at each pair one at a time, get a sense of the transformation rule, form a
+hypothesis, then see if the other pairs support that hypothesis. This naturally forms a
+back-and-forth multimodal conversation — and by the time the test pair is shown, the model has all
+the training pairs in image form, all the reasoning that produced the current hypothesis, and the
+hypothesis itself. It simply needs to apply the same logic.</p>
+<p>So that's how I designed the data-collection GUI: I would be shown training pairs one at a
+time, record my thoughts (typed and voice-transcribed via a local Whisper model), and produce
+reasoning traces of me solving tasks — the basis for training a VLM to hold a multi-turn,
+multi-modal conversation about solving a task.</p>
+
+<figure>
+  <img src="../assets/cargia_gui_main_interface.jpg" alt="Main Cargia GUI interface" loading="lazy">
+  <figcaption>The main Cargia interface — grid rendering, color mapping, and the data-collection workflow.</figcaption>
+</figure>
+<div class="fig-row">
+  <figure>
+    <img src="../assets/cargia_gui_data_collection.jpg" alt="Cargia data collection mode" loading="lazy">
+    <figcaption>Data-collection mode: task visualization plus reasoning capture.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/cargia_gui_viewer_mode.jpg" alt="Cargia viewer mode" loading="lazy">
+    <figcaption>Viewer mode for reviewing previously collected solves.</figcaption>
+  </figure>
+</div>
+
+<h2>Augmentations are invariances</h2>
+<p>I knew that even 1,000 solved examples might not be enough for a locally fine-tuned VLM, so I
+architected the process to allow specific augmentations during training — because
+<strong>data augmentations are actually teaching the model about invariances</strong>. The two
+major invariances in ARC-AGI are grid color representation and character representation. For
+colors, it was important that a human could match on-screen colors to <em>specific commonly used
+color words</em>, so I settled on twelve: red, orange, yellow, green, aqua, blue, purple, pink,
+brown, gray, black, and white. With that set you can generate a huge variety of augmentations
+while transforming the reasoning text to accurately match the augmented grids. I also collected
+metadata labels — horizontal, vertical, rotational, translation, invertible — to characterize
+harder augmentations (which I never implemented, because robustly transforming the <em>reasoning
+text</em> to match a flipped grid is a project in itself).</p>
+
+<h2>The speed bumps</h2>
+<ul>
+  <li><strong>Explaining is slow.</strong> I hoped for one puzzle every 6 minutes; my average solve
+  took ~19. I could sometimes solve a task in my head in two seconds, then need 5+ minutes to
+  explain <em>why</em> — for that training pair alone.</li>
+  <li><strong>Long-context training is VRAM-hungry.</strong> The design requires holding an entire
+  puzzle's pairs and reasoning in context (~7,500 tokens average including images). Even with LoRA,
+  that maxed out my local 4090, and even a cloud 80GB card trained slowly.</li>
+  <li><strong>Supervised fine-tuning is not the way.</strong> There are many ways to say the
+  concepts I wanted the model to express, and SFT doesn't account for that. Reinforcement learning
+  does — and ARC-AGI is the ultimate candidate for VLM-based RL, because there's a huge verifiable
+  reward at the end of a reasoning sequence: did the model get the test output grid exactly
+  right?</li>
+  <li><strong>Big labs might just solve it with scale.</strong> Solving these puzzles isn't just
+  about what's in an image — it's about how things move, transform, and interact, which is much
+  closer to a full understanding of how the physical world works.</li>
+</ul>
+
+<h2>Where it landed</h2>
+<p>I stopped the project and open-sourced everything — the annotation GUI, the training pipeline,
+and all my collected solve data (as SQLite databases and consolidated JSON exports) — so anyone
+working on ARC-AGI can use it. If you do use the data, I'd genuinely love to hear how.</p>
+<p>The honest postscript: the project did exactly what a good side project should. It taught me
+what long-context multimodal training actually costs, it convinced me from first-hand experience
+that the path to models that reason about the visual world runs through RL on verifiable rewards —
+and it gave me a dataset nobody else has.</p>
+
+</article>
+
+<footer class="footer">
+  <p>© 2026 Thomas Hymel · <a href="https://github.com/mayhemsloth" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/hymel" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="mailto:thomas.hymel@gmail.com">Email</a></p>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>
