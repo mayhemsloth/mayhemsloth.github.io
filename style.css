@@ -72,13 +72,14 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
   transition: border-color 0.2s;
 }
 #theme-toggle:hover { border-color: var(--text-dim); }
-:root[data-theme="dark"] #theme-toggle .moon, .sun { display: inline; }
-:root[data-theme="dark"] #theme-toggle .sun { display: none; }
-#theme-toggle .moon { display: none; }
-:root[data-theme="dark"] #theme-toggle .moon { display: inline; }
+/* Toggle shows the theme it switches TO: moon in light mode, sun in dark mode */
+#theme-toggle .sun { display: none; }
+#theme-toggle .moon { display: inline; }
+:root[data-theme="dark"] #theme-toggle .sun { display: inline; }
+:root[data-theme="dark"] #theme-toggle .moon { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #theme-toggle .moon { display: none; }
   :root:not([data-theme="light"]) #theme-toggle .sun { display: inline; }
+  :root:not([data-theme="light"]) #theme-toggle .moon { display: none; }
 }
 
 /* ===== Hero ===== */
