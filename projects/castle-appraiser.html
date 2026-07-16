@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Castle Appraiser — Thomas Hymel</title>
+<title>Castle Appraiser · Thomas Hymel</title>
 <meta name="description" content="Castle Appraiser: automatic board-game scoring via object detection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
   <a class="back-link" href="../index.html#projects">← All projects</a>
   <h1>Castle Appraiser</h1>
   <p class="proj-sub">Automatic scoring for the board game <em>Between Two Castles of Mad King
-  Ludwig</em> — point a phone at your castle, get your score.</p>
+  Ludwig</em>: point a phone at your castle, get your score.</p>
 </header>
 
 <div class="tldr">
@@ -47,11 +47,11 @@
 the least exciting part of the game. One such instance is <em>Between Two Castles of Mad King
 Ludwig</em> (Stonemaier Games), a game about laying room tiles to build 2D castles that are scored
 at the end. An important feature of this game: the entire score can be deduced from the end state
-of the board — a bunch of individual castles. A single image of each castle contains all the
-information needed to score the game. That lends itself to scoring via object detection —
+of the board (a bunch of individual castles). A single image of each castle contains all the
+information needed to score the game. That lends itself to scoring via object detection:
 identifying the components of the castle and their relative locations, then applying the game's
 scoring logic automatically.</p>
-<p>This project was a collaborative effort by a team of brothers — I was entirely in charge of the
+<p>This project was a collaborative effort by a team of brothers. I was entirely in charge of the
 machine learning and model training. None of the Android app coding was my work.</p>
 
 <div class="fig-row">
@@ -67,21 +67,21 @@ machine learning and model training. None of the Android app coding was my work.
 
 <h2>My contributions</h2>
 <ul>
-  <li>Created a custom training dataset, manually labeled with bounding boxes using LabelImg —
+  <li>Created a custom training dataset, manually labeled with bounding boxes using LabelImg:
   over 400 images, with at least 30 unique instances of each of the 261 classes.</li>
   <li>Trained TensorFlow models on Google Colab using transfer learning from YOLOv4 weights
   (Tiny variant, for a memory budget a phone can afford).</li>
   <li>Implemented training-time augmentation to teach the model the data's invariances:
-  geometric (label-changing) augments — warp, 90° rotate, crop, translate — and color
-  (label-conserving) augments — hue, contrast, brightness, saturation.</li>
+  geometric (label-changing) augments like warp, 90° rotate, crop, and translate, and color
+  (label-conserving) augments like hue, contrast, brightness, and saturation.</li>
 </ul>
 
 <h2>The two-tier model design</h2>
 <ul>
   <li>A 320×320-input, 4-class <strong>Identify</strong> model gives quick, real-time feedback for
-  aligning the castle photo properly — it finds tiles and cards without classifying them.</li>
+  aligning the castle photo properly (it finds tiles and cards without classifying them).</li>
   <li>A 1664×1664-input, 261-class <strong>Scoring</strong> model runs the slower, accurate final
-  detection — with the production trick that its input can be cropped using the Identify model's
+  detection, with the production trick that its input can be cropped using the Identify model's
   output to improve performance.</li>
   <li>Validation mAP50: <strong>98.3%</strong> for the Identify model, <strong>99.7%</strong> for
   the Scoring model.</li>

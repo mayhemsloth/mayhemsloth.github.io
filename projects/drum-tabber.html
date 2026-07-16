@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drum-Tabber — Thomas Hymel</title>
+<title>Drum-Tabber · Thomas Hymel</title>
 <meta name="description" content="Drum-Tabber: automatic drum transcription with a self-created drum tablature dataset.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
 <header class="proj-header">
   <a class="back-link" href="../index.html#projects">← All projects</a>
   <h1>Drum-Tabber</h1>
-  <p class="proj-sub">Automatic drum transcription with a self-created drum tablature dataset —
-  where my music obsession and my ML obsession first collided.</p>
+  <p class="proj-sub">Automatic drum transcription with a self-created drum tablature dataset,
+  where my music obsession and my ML interest first collided.</p>
 </header>
 
 <div class="tldr">
@@ -51,20 +51,20 @@
 <p>I. love. music. (Specifically the post-hardcore genre, but that's for another page.) I also
 love drumming. I particularly enjoy understanding how drum parts and rhythms are used in music
 that I listen to. To better understand these drum sections, and to help me play along to my
-favorite songs, I created drum tablatures of songs — text-based descriptions of a song's drum
-track. Because I learned drums reading drum tabs freely available on the internet, I wanted to
+favorite songs, I created drum tablatures of songs (text-based descriptions of a song's drum
+track). Because I learned drums reading drum tabs freely available on the internet, I wanted to
 give back to the community, so I uploaded my tabs as well.</p>
 <p>The problem is that creating drum tabs is labor- and time-intensive. I've created over two
 dozen tabs from scratch, and at my skill level it takes anywhere from 3 to 8 hours to tab a single
 song, depending on the complexity of the drums. I wondered if machine learning could solve this
-problem. The goal of Drum-Tabber is simple to state — realizing it has proven much more
+problem. The goal of Drum-Tabber is simple to state, but realizing it has proven much more
 difficult:</p>
 <p><strong>Provide any song to the trained model as input, and produce a text-based drum tab as
 output.</strong></p>
 
 <h2>Background</h2>
 <p>This project falls under music information retrieval, so I started with the literature on
-automatic drum transcription (ADT) — and found that no previous work attempted to deal with tabs,
+automatic drum transcription (ADT), and found that no previous work attempted to deal with tabs,
 or even drum charts. Most ADT datasets deal with MIDI onset times. Furthermore, drum transcription
 in the presence of music (my goal) was considered incredibly difficult: the complexity of
 background music, the variety of percussive instruments and playing styles, and the lack of
@@ -97,12 +97,12 @@ drum-instrument onsets.</p>
   it's precise enough to enter the dataset as ground truth.</li>
   <li>Correct processing and alignment of tempo changes and quarter/eighth/sixteenth-note
   triplets.</li>
-  <li>A self-created dataset of 32 songs — about 2 hours of unique audio (as of Dec. 2021) —
+  <li>A self-created dataset of 32 songs (about 2 hours of unique audio as of Dec. 2021)
   containing thousands of events per collapsed class.</li>
   <li>Configurable cleaning and class-collapsing (bass, snare, cymbals, toms, hi-hat) for
   simpler or more complex label sets.</li>
-  <li>Used Deezer's Spleeter demixing model to extract the drums-only stem of each song —
-  effectively a second, equivalent set of drum events per song, so a model can learn what is and
+  <li>Used Deezer's Spleeter demixing model to extract the drums-only stem of each song
+  (effectively a second, equivalent set of drum events per song), so a model can learn what is and
   isn't a drum event both with and without music in the background.</li>
 </ul>
 
@@ -111,8 +111,8 @@ drum-instrument onsets.</p>
   <li>Training-time data augmentation via the audiomentations library.</li>
   <li>Multiple architectures explored: CNNs treating spectrogram slices as "images" (like prior
   state-of-the-art ADT models), and a time-series transformer treating spectrograms as
-  multivariate time series — an approach not represented in the ADT literature, as far as I
-  know.</li>
+  multivariate time series (an approach not represented in the ADT literature, as far as I
+  know).</li>
 </ul>
 
 <figure>

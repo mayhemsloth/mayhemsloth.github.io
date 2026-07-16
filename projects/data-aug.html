@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Augmentation ≠ More Data — Thomas Hymel</title>
-<meta name="description" content="A presentation arguing that data augmentation teaches models real-world invariances — with a nod to Noether's theorem.">
+<title>Data Augmentation ≠ More Data · Thomas Hymel</title>
+<meta name="description" content="A presentation arguing that data augmentation teaches models real-world invariances, with a nod to Noether's theorem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
 <div class="tldr">
   <div class="tldr-box">
     <div class="tldr-item"><span class="tldr-label">What</span>A "spotlight presentation" created while teaching for InspiritAI</div>
-    <div class="tldr-item"><span class="tldr-label">Claim</span>Augmentations teach models real-world invariances — they don't "enlarge datasets"</div>
+    <div class="tldr-item"><span class="tldr-label">Claim</span>Augmentations teach models real-world invariances (they don't "enlarge datasets")</div>
     <div class="tldr-item"><span class="tldr-label">Secret inspiration</span>Noether's theorem</div>
   </div>
 </div>
@@ -51,18 +51,18 @@
 training pipeline, normally described as "producing more examples" and "enlarging your dataset."
 I claim this view is fundamentally incorrect. Label-preserving data augmentations are
 <strong>teaching your model about real-world invariances</strong>. When training a model to
-recognize birds, you can rotate images 90 degrees and keep the label — confidently — because birds
+recognize birds, you can rotate images 90 degrees and keep the label (confidently) because birds
 are rotationally invariant in real life: rotating a bird in 3D space does not change the fact that
 it is a bird. Every augmentation you choose teaches your model an invariance of the data; choosing
 augmentations <em>is</em> choosing which invariances to teach.</p>
 
 <h2>The physics underneath</h2>
 <p>Though never explicitly mentioned in the presentation, this view was inspired by one of my
-favorite physics theorems — Noether's theorem, which (simplified quite a bit) states that if a
+favorite physics theorems: Noether's theorem, which (simplified quite a bit) states that if a
 system contains a symmetry property, some corresponding property is conserved (and vice-versa).
 Data augmentations are transformations of the data; if the label is conserved under a
 transformation, that points to a symmetry of the system itself, which usually manifests as a
-real-world invariance. Technically augmentations do "create new examples" — but it's more accurate
+real-world invariance. Technically augmentations do "create new examples", but it's more accurate
 to say they teach the model the symmetries of your world.</p>
 
 <p><em>Three years later, this idea quietly ran my professional life: invariance-aware

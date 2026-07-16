@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MVECV — Thomas Hymel</title>
-<meta name="description" content="MVECV: Marginal Votes for Electoral College Victory — how close was that election, really?">
+<title>MVECV · Thomas Hymel</title>
+<meta name="description" content="MVECV: Marginal Votes for Electoral College Victory. How close was that election, really?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 <header class="proj-header">
   <a class="back-link" href="../index.html#projects">← All projects</a>
   <h1>MVECV</h1>
-  <p class="proj-sub">Marginal Votes for Electoral College Victory — a metric I invented (and an
+  <p class="proj-sub">Marginal Votes for Electoral College Victory: a metric I invented (and an
   algorithm I accidentally reinvented) to measure how close US presidential elections really
   were.</p>
 </header>
@@ -49,7 +49,7 @@ Electoral College. After 2016, election coverage had headlines like "The Electio
 77,744 Votes in Pennsylvania, Wisconsin, and Michigan." Due to how the Electoral College works,
 there can be a large discrepancy between the EC margin of victory and the popular vote (including
 a reversal, where you lose the popular vote and win the EC). I was curious what this number was
-for other modern elections — and since I couldn't find the answer on the internet, I calculated
+for other modern elections, and since I couldn't find the answer on the internet, I calculated
 it.</p>
 <p>I named the metric <strong>Marginal Votes for Electoral College Victory</strong>: the minimum
 number of additional popular votes, across any states, that the Electoral College loser needed to
@@ -58,7 +58,7 @@ become the winner. It's a metric for understanding how "close" an election truly
 <figure>
   <img src="../assets/fig1.png" alt="MVECV vs Electoral College margin, all elections since 1976" loading="lazy">
   <figcaption>The main summary figure: MVECV against EC victory margin for every election since
-  1976 — including Reagan's 1984 landslide, which distorts the whole graph (and had too many
+  1976, including Reagan's 1984 landslide, which distorts the whole graph (and had too many
   combinations to fully search, so its value is a bound, not a true MVECV).</figcaption>
 </figure>
 
@@ -67,10 +67,10 @@ become the winner. It's a metric for understanding how "close" an election truly
 subset with the smallest sum of a's whose b's sum to at least X. Here the set is the states lost
 by the EC loser; the pairs are (state popular-vote difference, state EC value); X is the EC
 difference needed to flip the outcome. The numbers a and b are not correlated.</p>
-<p>I later realized this is combinatorial optimization — specifically a type of knapsack problem.
+<p>I later realized this is combinatorial optimization (specifically a type of knapsack problem).
 I implemented a tree-like recursive algorithm that constructs subset combinations, saves the best
 along the way, and stops searching branches when they can't win. Without knowing of its
-existence, I had implemented a <strong>branch and bound</strong> algorithm — which found the exact
+existence, I had implemented a <strong>branch and bound</strong> algorithm, which found the exact
 MVECV for every election except 1984.</p>
 
 <figure>
@@ -80,7 +80,7 @@ MVECV for every election except 1984.</p>
 
 <h2>What it shows</h2>
 <p>The insight comes from comparing pairs of years. Clinton's two wins (1992, 1996) had nearly
-identical EC margins — 202 and 220 — but by MVECV they weren't even comparable: 1996 was about 2×
+identical EC margins (202 and 220), but by MVECV they weren't even comparable: 1996 was about 2×
 more comfortable than 1992. And Trump's 2016 win looked more comfortable than Bush's 2004 win by
 EC margin, but the MVECV shows they were about the same.</p>
 
@@ -91,7 +91,7 @@ EC margin, but the MVECV shows they were about the same.</p>
   </figure>
   <figure>
     <img src="../assets/fig3.png" alt="Geo-map of MVECV state frequency" loading="lazy">
-    <figcaption>The same data as a map — compare against the states pundits call "swing states."</figcaption>
+    <figcaption>The same data as a map (compare against the states pundits call "swing states").</figcaption>
   </figure>
 </div>
 
